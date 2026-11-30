@@ -184,7 +184,7 @@ The first three commands print results in the terminal. The final command saves 
 |`DB\\\_URI`|– (required unless `--dry-run`)|Database connection string, e.g. `postgresql://user:pass@host:5432/db`; required for database loads|
 |`TARGET\\\_TABLE`|`iris\\\_staging.spatial\\\_bplan\\\_staging`|Must be in schema `iris\\\_staging`, otherwise exit 2|
 |`WFS\\\_URL`|`https://xplan2.geodatenportal.sachsen-anhalt.de/xplansyn-wfs/services/xplansynwfs`|Source endpoint|
-|`WFS\\\_TYPENAMES`|`xplan:BP\\\_Plan,xplan:BP\\\_Bereich,xplan:BP\\\_BaugebietsTeilFlaeche`|Feature types to fetch|
+|`WFS\\\_TYPENAMES`|`xplan:BP\\\_Plan,xplan:BP\\\_BaugebietsTeilFlaeche`|Feature types to fetch|
 |`WFS\\\_USER` / `WFS\\\_PASSWORD`|–|HTTP basic auth (service is access-protected)|
 |`WFS\\\_PAGE\\\_SIZE`|`500`|`COUNT` per GetFeature request|
 |`WFS\\\_MAX\\\_FEATURES`|unlimited|Cap for test runs|
