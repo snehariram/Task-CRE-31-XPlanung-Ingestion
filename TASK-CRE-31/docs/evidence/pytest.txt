@@ -1,0 +1,74 @@
+ Container task-cre-31-db-1  Running
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.3, pluggy-1.7.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /app
+collecting ... collected 55 items
+
+tests/test_config_crs.py::test_parse_epsg[EPSG:25832-25832] PASSED       [  1%]
+tests/test_config_crs.py::test_parse_epsg[urn:ogc:def:crs:EPSG::25833-25833] PASSED [  3%]
+tests/test_config_crs.py::test_parse_epsg[urn:ogc:def:crs:EPSG:6.18:4326-4326] PASSED [  5%]
+tests/test_config_crs.py::test_parse_epsg[http://www.opengis.net/def/crs/EPSG/0/25832-25832] PASSED [  7%]
+tests/test_config_crs.py::test_parse_epsg[http://www.opengis.net/gml/srs/epsg.xml#4258-4258] PASSED [  9%]
+tests/test_config_crs.py::test_parse_epsg[CRS:84-None] PASSED            [ 10%]
+tests/test_config_crs.py::test_parse_epsg[None-None] PASSED              [ 12%]
+tests/test_config_crs.py::test_axis_order PASSED                         [ 14%]
+tests/test_config_crs.py::test_staging_guard_blocks_non_staging[iris_core.spatial_bplan] PASSED [ 16%]
+tests/test_config_crs.py::test_staging_guard_blocks_non_staging[public.x] PASSED [ 18%]
+tests/test_config_crs.py::test_staging_guard_blocks_non_staging[iris_staging] PASSED [ 20%]
+tests/test_config_crs.py::test_staging_guard_blocks_non_staging[iris_staging.x;drop table y] PASSED [ 21%]
+tests/test_config_crs.py::test_staging_guard_allows_staging PASSED       [ 23%]
+tests/test_config_crs.py::test_env_guard PASSED                          [ 25%]
+tests/test_config_crs.py::test_db_uri_required PASSED                    [ 27%]
+tests/test_config_crs.py::test_normalise_db_uri PASSED                   [ 29%]
+tests/test_db_integration.py::test_load_is_idempotent PASSED             [ 30%]
+tests/test_db_integration.py::test_postgis_view_of_data PASSED           [ 32%]
+tests/test_parser.py::test_counts PASSED                                 [ 34%]
+tests/test_parser.py::test_zoning_attributes PASSED                      [ 36%]
+tests/test_parser.py::test_grz_range_and_bmz PASSED                      [ 38%]
+tests/test_parser.py::test_bad_values_are_nulled_not_invented PASSED     [ 40%]
+tests/test_parser.py::test_geometry_parsing PASSED                       [ 41%]
+tests/test_parser.py::test_wfs_exception_report PASSED                   [ 43%]
+tests/test_parser.py::test_invalid_xml PASSED                            [ 45%]
+tests/test_parser.py::test_parse_number[0.4-0.4] PASSED                  [ 47%]
+tests/test_parser.py::test_parse_number[0,4-0.4] PASSED                  [ 49%]
+tests/test_parser.py::test_parse_number[ 1.2 -1.2] PASSED                [ 50%]
+tests/test_parser.py::test_parse_number[None-None] PASSED                [ 52%]
+tests/test_parser_xplansyn.py::test_all_features_have_geometry_despite_xml_comments PASSED [ 54%]
+tests/test_parser_xplansyn.py::test_plan_joined_by_xplan_mgr_id PASSED   [ 56%]
+tests/test_parser_xplansyn.py::test_feature_status_is_not_confused_with_plan_status PASSED [ 58%]
+tests/test_parser_xplansyn.py::test_zoning_values PASSED                 [ 60%]
+tests/test_parser_xplansyn.py::test_flattened_heights PASSED             [ 61%]
+tests/test_parser_xplansyn.py::test_missing_plan_falls_back_to_feature_fields PASSED [ 63%]
+tests/test_parser_xplansyn.py::test_implausible_grz_is_nulled PASSED     [ 65%]
+tests/test_parser_xplansyn.py::test_bracket_items PASSED                 [ 67%]
+tests/test_transform.py::test_counts PASSED                              [ 69%]
+tests/test_transform.py::test_all_geometries_valid_multipolygons_in_target_area PASSED [ 70%]
+tests/test_transform.py::test_reprojection_from_25833 PASSED             [ 72%]
+tests/test_transform.py::test_bowtie_repaired PASSED                     [ 74%]
+tests/test_transform.py::test_hole_kept PASSED                           [ 76%]
+tests/test_transform.py::test_stable_keys_and_hashes_are_deterministic PASSED [ 78%]
+tests/test_transform.py::test_content_change_changes_hash_not_key PASSED [ 80%]
+tests/test_transform.py::test_lat_lon_input_is_handled PASSED            [ 81%]
+tests/test_transform.py::test_unknown_crs_rejected PASSED                [ 83%]
+tests/test_wfs_client.py::test_paging_stops_on_short_page PASSED         [ 85%]
+tests/test_wfs_client.py::test_max_features_limits_requests PASSED       [ 87%]
+tests/test_wfs_client.py::test_retry_on_timeout_and_429_honours_retry_after PASSED [ 89%]
+tests/test_wfs_client.py::test_gives_up_after_max_retries PASSED         [ 90%]
+tests/test_wfs_client.py::test_auth_error_is_explicit PASSED             [ 92%]
+tests/test_wfs_client.py::test_exception_report_raises PASSED            [ 94%]
+tests/test_wfs_client.py::test_number_returned_zero_is_ignored PASSED    [ 96%]
+tests/test_wfs_client.py::test_server_ignoring_startindex_does_not_loop_forever PASSED [ 98%]
+tests/test_wfs_client.py::test_hits_count_is_logged PASSED               [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.11/site-packages/_pytest/cacheprovider.py:475
+  /usr/local/lib/python3.11/site-packages/_pytest/cacheprovider.py:475: PytestCacheWarning: could not create cache path /app/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/app/pytest-cache-files-03dqpme3'
+    config.cache.set("cache/nodeids", sorted(self.cached_nodeids))
+
+../usr/local/lib/python3.11/site-packages/_pytest/stepwise.py:51
+  /usr/local/lib/python3.11/site-packages/_pytest/stepwise.py:51: PytestCacheWarning: could not create cache path /app/.pytest_cache/v/cache/stepwise: [Errno 13] Permission denied: '/app/pytest-cache-files-ymuw79e3'
+    session.config.cache.set(STEPWISE_CACHE_DIR, [])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 55 passed, 2 warnings in 1.19s ========================

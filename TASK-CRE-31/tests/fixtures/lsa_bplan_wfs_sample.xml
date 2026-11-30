@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TASK-CRE-31 MOCK FIXTURE - synthetic data, NOT real plans.
+  Shape follows a WFS 2.0 GetFeature response with XPlanGML 5.4 features
+  (BP_Plan, BP_Bereich, BP_BaugebietsTeilFlaeche). Coordinates are near Magdeburg.
+
+  Deliberate edge cases:
+    GML_TF_001  WA, GRZ/GFZ/Z/height, valid, EPSG:25832           -> loaded
+    GML_TF_002  MI, GRZ range (min/max), polygon with hole          -> loaded
+    GML_TF_003  GE, BMZ + height, delivered in EPSG:25833           -> reprojected, loaded
+    GML_TF_004  GI, self-intersecting "bow-tie" polygon             -> make_valid(), loaded
+    GML_TF_005  empty geometry                                      -> rejected
+    GML_TF_006  no srsName anywhere                                 -> rejected (CRS unverifiable)
+    GML_TF_007  SO, GRZ 1.4 (implausible), GFZ "2,0", absolute height, no plan link
+                                                                    -> loaded, GRZ NULL, issues logged
+    GML_TF_001  (second copy)                                       -> duplicate, skipped
+-->
+<wfs:FeatureCollection
+    xmlns:wfs="http://www.opengis.net/wfs/2.0"
+    xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:xplan="http://www.xplanung.de/xplangml/5/4"
+    numberMatched="11" numberReturned="11" timeStamp="2026-11-28T12:00:00Z">
+
+  <!-- ===================== Plans ===================== -->
+  <wfs:member>
+    <xplan:BP_Plan gml:id="GML_PLAN_A">
+      <xplan:name>Wohngebiet Am Lindenweg</xplan:name>
+      <xplan:nummer>BP-MD-012</xplan:nummer>
+      <xplan:gemeinde>
+        <xplan:XP_Gemeinde>
+          <xplan:ags>15003000</xplan:ags>
+          <xplan:gemeindeName>Magdeburg</xplan:gemeindeName>
+        </xplan:XP_Gemeinde>
+      </xplan:gemeinde>
+      <xplan:planArt>1000</xplan:planArt>
+      <xplan:rechtsstand>4000</xplan:rechtsstand>
+      <xplan:inkrafttretensDatum>2019-05-14</xplan:inkrafttretensDatum>
+      <xplan:bereich xlink:href="#GML_BER_A1"/>
+    </xplan:BP_Plan>
+  </wfs:member>
+  <wfs:member>
+    <xplan:BP_Plan gml:id="GML_PLAN_B">
+      <xplan:name>Gewerbegebiet Rothensee Nord</xplan:name>
+      <xplan:nummer>BP-MD-047</xplan:nummer>
+      <xplan:gemeinde>
+        <xplan:XP_Gemeinde>
+          <xplan:ags>15003000</xplan:ags>
+          <xplan:gemeindeName>Magdeburg</xplan:gemeindeName>
+        </xplan:XP_Gemeinde>
+      </xplan:gemeinde>
+      <xplan:planArt>1000</xplan:planArt>
+      <xplan:rechtsstand>2400</xplan:rechtsstand>
+    </xplan:BP_Plan>
+  </wfs:member>
+
+  <!-- ===================== Bereiche ===================== -->
+  <wfs:member>
+    <xplan:BP_Bereich gml:id="GML_BER_A1">
+      <xplan:nummer>0</xplan:nummer>
+      <xplan:gehoertZuPlan xlink:href="#GML_PLAN_A"/>
+    </xplan:BP_Bereich>
+  </wfs:member>
+  <wfs:member>
+    <xplan:BP_Bereich gml:id="GML_BER_B1">
+      <xplan:nummer>0</xplan:nummer>
+      <xplan:gehoertZuPlan xlink:href="#GML_PLAN_B"/>
+    </xplan:BP_Bereich>
+  </wfs:member>
+
+  <!-- ===================== Zoning areas ===================== -->
+  <wfs:member>
+    <xplan:BP_BaugebietsTeilFlaeche gml:id="GML_TF_001">
+      <xplan:gehoertZuBereich xlink:href="#GML_BER_A1"/>
+      <xplan:rechtscharakter>1000</xplan:rechtscharakter>
+      <xplan:position>
+        <gml:Polygon gml:id="GML_TF_001_G" srsName="EPSG:25832">
+          <gml:exterior><gml:LinearRing>
+            <gml:posList srsDimension="2">680000 5778000 680100 5778000 680100 5778080 680000 5778080 680000 5778000</gml:posList>
+          </gml:LinearRing></gml:exterior>
+        </gml:Polygon>
+      </xplan:position>
+      <xplan:hoehenangabe>
+        <xplan:XP_Hoehenangabe>
+          <xplan:hoehenbezug>2000</xplan:hoehenbezug>
+          <xplan:bezugspunkt>2000</xplan:bezugspunkt>
+          <xplan:hMax uom="m">12.5</xplan:hMax>
+        </xplan:XP_Hoehenangabe>
+      </xplan:hoehenangabe>
+      <xplan:GFZ>0.8</xplan:GFZ>
+      <xplan:GRZ>0.4</xplan:GRZ>
+      <xplan:Z>2</xplan:Z>
+      <xplan:allgArtDerBaulNutzung>1000</xplan:allgArtDerBaulNutzung>
+      <xplan:besondereArtDerBaulNutzung>1200</xplan:besondereArtDerBaulNutzung>
+    </xplan:BP_BaugebietsTeilFlaeche>
+  </wfs:member>
+
+  <wfs:member>
+    <xplan:BP_BaugebietsTeilFlaeche gml:id="GML_TF_002">
+      <xplan:gehoertZuBereich xlink:href="#GML_BER_A1"/>
+      <xplan:position>
+        <gml:Polygon gml:id="GML_TF_002_G" srsName="urn:ogc:def:crs:EPSG::25832">
+          <gml:exterior><gml:LinearRing>
+            <gml:posList>680200 5778000 680400 5778000 680400 5778150 680200 5778150 680200 5778000</gml:posList>
+          </gml:LinearRing></gml:exterior>
+          <gml:interior><gml:LinearRing>
+            <gml:posList>680280 5778050 680320 5778050 680320 5778090 680280 5778090 680280 5778050</gml:posList>
+          </gml:LinearRing></gml:interior>
+        </gml:Polygon>
+      </xplan:position>
+      <xplan:GFZ>1.2</xplan:GFZ>
+      <xplan:GRZmin>0.3</xplan:GRZmin>
+      <xplan:GRZmax>0.6</xplan:GRZmax>
+      <xplan:allgArtDerBaulNutzung>2000</xplan:allgArtDerBaulNutzung>
+      <xplan:besondereArtDerBaulNutzung>1500</xplan:besondereArtDerBaulNutzung>
+    </xplan:BP_BaugebietsTeilFlaeche>
+  </wfs:member>
+
+  <wfs:member>
+    <xplan:BP_BaugebietsTeilFlaeche gml:id="GML_TF_003">
+      <xplan:gehoertZuBereich xlink:href="#GML_BER_B1"/>
+      <xplan:position>
+        <gml:MultiSurface gml:id="GML_TF_003_G" srsName="EPSG:25833">
+          <gml:surfaceMember>
+            <gml:Polygon gml:id="GML_TF_003_P1">
+              <gml:exterior><gml:LinearRing>
+                <gml:posList>269400 5780600 269600 5780600 269600 5780800 269400 5780800 269400 5780600</gml:posList>
+              </gml:LinearRing></gml:exterior>
+            </gml:Polygon>
+          </gml:surfaceMember>
+        </gml:MultiSurface>
+      </xplan:position>
+      <xplan:hoehenangabe>
+        <xplan:XP_Hoehenangabe>
+          <xplan:hoehenbezug>2000</xplan:hoehenbezug>
+          <xplan:bezugspunkt>3000</xplan:bezugspunkt>
+          <xplan:hMax uom="m">20</xplan:hMax>
+        </xplan:XP_Hoehenangabe>
+      </xplan:hoehenangabe>
+      <xplan:BMZ>6.0</xplan:BMZ>
+      <xplan:GRZ>0.8</xplan:GRZ>
+      <xplan:allgArtDerBaulNutzung>3000</xplan:allgArtDerBaulNutzung>
+      <xplan:besondereArtDerBaulNutzung>1700</xplan:besondereArtDerBaulNutzung>
+    </xplan:BP_BaugebietsTeilFlaeche>
+  </wfs:member>
+
+  <wfs:member>
+    <xplan:BP_BaugebietsTeilFlaeche gml:id="GML_TF_004">
+      <xplan:gehoertZuBereich xlink:href="#GML_BER_B1"/>
+      <xplan:position>
+        <gml:Polygon gml:id="GML_TF_004_G" srsName="EPSG:25832">
+          <gml:exterior><gml:LinearRing>
+            <gml:posList>681000 5779000 681100 5779100 681100 5779000 681000 5779100 681000 5779000</gml:posList>
+          </gml:LinearRing></gml:exterior>
+        </gml:Polygon>
+      </xplan:position>
+      <xplan:GRZ>0.8</xplan:GRZ>
+      <xplan:GFZ>2.4</xplan:GFZ>
+      <xplan:allgArtDerBaulNutzung>3000</xplan:allgArtDerBaulNutzung>
+      <xplan:besondereArtDerBaulNutzung>1800</xplan:besondereArtDerBaulNutzung>
+    </xplan:BP_BaugebietsTeilFlaeche>
+  </wfs:member>
+
+  <wfs:member>
+    <xplan:BP_BaugebietsTeilFlaeche gml:id="GML_TF_005">
+      <xplan:gehoertZuBereich xlink:href="#GML_BER_A1"/>
+      <xplan:position/>
+      <xplan:GRZ>0.4</xplan:GRZ>
+      <xplan:allgArtDerBaulNutzung>1000</xplan:allgArtDerBaulNutzung>
+      <xplan:besondereArtDerBaulNutzung>1100</xplan:besondereArtDerBaulNutzung>
+    </xplan:BP_BaugebietsTeilFlaeche>
+  </wfs:member>
+
+  <wfs:member>
+    <xplan:BP_BaugebietsTeilFlaeche gml:id="GML_TF_006">
+      <xplan:gehoertZuBereich xlink:href="#GML_BER_A1"/>
+      <xplan:position>
+        <gml:Polygon gml:id="GML_TF_006_G">
+          <gml:exterior><gml:LinearRing>
+            <gml:posList>680500 5778000 680600 5778000 680600 5778100 680500 5778000</gml:posList>
+          </gml:LinearRing></gml:exterior>
+        </gml:Polygon>
+      </xplan:position>
+      <xplan:GRZ>0.3</xplan:GRZ>
+      <xplan:allgArtDerBaulNutzung>1000</xplan:allgArtDerBaulNutzung>
+      <xplan:besondereArtDerBaulNutzung>1200</xplan:besondereArtDerBaulNutzung>
+    </xplan:BP_BaugebietsTeilFlaeche>
+  </wfs:member>
+
+  <wfs:member>
+    <xplan:BP_BaugebietsTeilFlaeche gml:id="GML_TF_007">
+      <xplan:position>
+        <gml:Polygon gml:id="GML_TF_007_G" srsName="http://www.opengis.net/def/crs/EPSG/0/25832">
+          <gml:exterior><gml:LinearRing>
+            <gml:posList>682000 5779500 682150 5779500 682150 5779650 682000 5779650 682000 5779500</gml:posList>
+          </gml:LinearRing></gml:exterior>
+        </gml:Polygon>
+      </xplan:position>
+      <xplan:hoehenangabe>
+        <xplan:XP_Hoehenangabe>
+          <xplan:hoehenbezug>1000</xplan:hoehenbezug>
+          <xplan:bezugspunkt>3000</xplan:bezugspunkt>
+          <xplan:hMax uom="m">78.5</xplan:hMax>
+        </xplan:XP_Hoehenangabe>
+      </xplan:hoehenangabe>
+      <xplan:GRZ>1.4</xplan:GRZ>
+      <xplan:GFZ>2,0</xplan:GFZ>
+      <xplan:allgArtDerBaulNutzung>4000</xplan:allgArtDerBaulNutzung>
+      <xplan:besondereArtDerBaulNutzung>2100</xplan:besondereArtDerBaulNutzung>
+    </xplan:BP_BaugebietsTeilFlaeche>
+  </wfs:member>
+
+  <!-- duplicate delivery of GML_TF_001 (e.g. overlapping WFS pages) -->
+  <wfs:member>
+    <xplan:BP_BaugebietsTeilFlaeche gml:id="GML_TF_001">
+      <xplan:gehoertZuBereich xlink:href="#GML_BER_A1"/>
+      <xplan:rechtscharakter>1000</xplan:rechtscharakter>
+      <xplan:position>
+        <gml:Polygon gml:id="GML_TF_001_G" srsName="EPSG:25832">
+          <gml:exterior><gml:LinearRing>
+            <gml:posList srsDimension="2">680000 5778000 680100 5778000 680100 5778080 680000 5778080 680000 5778000</gml:posList>
+          </gml:LinearRing></gml:exterior>
+        </gml:Polygon>
+      </xplan:position>
+      <xplan:hoehenangabe>
+        <xplan:XP_Hoehenangabe>
+          <xplan:hoehenbezug>2000</xplan:hoehenbezug>
+          <xplan:bezugspunkt>2000</xplan:bezugspunkt>
+          <xplan:hMax uom="m">12.5</xplan:hMax>
+        </xplan:XP_Hoehenangabe>
+      </xplan:hoehenangabe>
+      <xplan:GFZ>0.8</xplan:GFZ>
+      <xplan:GRZ>0.4</xplan:GRZ>
+      <xplan:Z>2</xplan:Z>
+      <xplan:allgArtDerBaulNutzung>1000</xplan:allgArtDerBaulNutzung>
+      <xplan:besondereArtDerBaulNutzung>1200</xplan:besondereArtDerBaulNutzung>
+    </xplan:BP_BaugebietsTeilFlaeche>
+  </wfs:member>
+</wfs:FeatureCollection>

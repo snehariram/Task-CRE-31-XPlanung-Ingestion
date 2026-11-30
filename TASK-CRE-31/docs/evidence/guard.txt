@@ -1,0 +1,3 @@
+ Container task-cre-31-db-1  Running
+2026-11-30 08:52:56,641 ERROR bplan_ingest: configuration error: Refusing to write to 'iris_core.spatial_bplan': target must be a table in schema iris_staging
+

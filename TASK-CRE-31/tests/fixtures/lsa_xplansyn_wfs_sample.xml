@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!--
+  TASK-CRE-31 MOCK FIXTURE in the XPlanSyn format of
+  https://xplan2.geodatenportal.sachsen-anhalt.de/xplansyn-wfs/services/xplansynwfs
+  Structure copied from real responses (checked 2026-11-29); IDs and values are invented.
+
+  What is different from standard XPlanGML (tests/fixtures/lsa_bplan_wfs_sample.xml):
+    * namespace http://www.deegree.org/xplanung/1/0, numberReturned="0" on full pages
+    * an XML comment before every geometry
+    * references as text "[ID]" instead of xlink:href; plan fields copied onto features
+    * heights as text "[Höhenbezug: ...|Bezugspunkt: ...|Höhe: ...]"
+    * plan status as code (rechtsstand) AND label (xpRechtsstand / rechtsstandWert)
+
+  Expected:
+    SYN_TF_1  GE, GRZ 0.8, BMZ 10, height above sea level        -> loaded, height NULL
+    SYN_TF_2  WA, GRZ 0.4, GFZ 0.8, Z 2, FH 9.5 m above terrain    -> loaded, height 9.5
+    SYN_TF_3  MI, GRZ "5" (data error), plan 999 not delivered,
+              non-standard + floor-level heights                   -> loaded, GRZ NULL, height NULL,
+                                                                      status from the feature itself
+-->
+<wfs:FeatureCollection xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:gml="http://www.opengis.net/gml/3.2"
+    timeStamp="2026-11-29T14:55:29Z" numberMatched="unknown" numberReturned="0">
+  <wfs:member>
+    <xplan:BP_Plan xmlns:xplan="http://www.deegree.org/xplanung/1/0" gml:id="XPLAN_BP_PLAN_SYN_261">
+      <xplan:gmlId>XPLAN_BP_PLAN_SYN_261</xplan:gmlId>
+      <xplan:xpVersion>5.4</xplan:xpVersion>
+      <xplan:xpPlanType>BP_Plan</xplan:xpPlanType>
+      <xplan:xpPlanName>Am_Testweg_150890030030_Bernburg_BP_099</xplan:xpPlanName>
+      <xplan:xpAgs>15089030</xplan:xpAgs>
+      <xplan:xpRechtsstand>InkraftGetreten</xplan:xpRechtsstand>
+      <xplan:xplanMgrPlanId>261</xplan:xplanMgrPlanId>
+      <xplan:name>Am_Testweg_150890030030_Bernburg_BP_099</xplan:name>
+      <xplan:nummer>Bernburg_BP_099</xplan:nummer>
+      <xplan:gemeinde>[Gemeindeschlüssel: 15089030|Regionalschlüssel: 150890030030|Gemeinde: Bernburg (Saale)]</xplan:gemeinde>
+      <xplan:inkrafttretensDatum>2012-03-15</xplan:inkrafttretensDatum>
+      <xplan:bereich>[XPLAN_BP_BEREICH_SYN_1]</xplan:bereich>
+      <xplan:planArt>1000</xplan:planArt>
+      <xplan:planArtWert>BPlan</xplan:planArtWert>
+      <xplan:rechtsstand>4000</xplan:rechtsstand>
+      <xplan:rechtsstandWert>InkraftGetreten</xplan:rechtsstandWert>
+    </xplan:BP_Plan>
+  </wfs:member>
+  <wfs:member>
+    <xplan:BP_BaugebietsTeilFlaeche xmlns:xplan="http://www.deegree.org/xplanung/1/0" gml:id="SYN_TF_1">
+      <xplan:gmlId>SYN_TF_1</xplan:gmlId>
+      <xplan:xpPlanName>Am_Testweg_150890030030_Bernburg_BP_099</xplan:xpPlanName>
+      <xplan:xpAgs>15089030</xplan:xpAgs>
+      <xplan:xpRechtsstand>InkraftGetreten</xplan:xpRechtsstand>
+      <xplan:xplanMgrPlanId>261</xplan:xplanMgrPlanId>
+      <xplan:hoehenangabe>[Höhenbezug: absolutNHN|Bezugspunkt: OK|Höhe: 100]</xplan:hoehenangabe>
+      <xplan:gehoertZuBereich>[XPLAN_BP_BEREICH_SYN_1]</xplan:gehoertZuBereich>
+      <xplan:laermkontingent>[Emissionskontingent Tag [db]: 58|Emissionskontingent Nacht [db]: 44]</xplan:laermkontingent>
+      <xplan:position>
+        <!--Inlined geometry 'SYN_TF_1_XPLAN_POSITION'-->
+        <gml:Polygon gml:id="SYN_TF_1_XPLAN_POSITION" srsName="EPSG:25832">
+          <gml:exterior><gml:LinearRing>
+            <gml:posList>689900 5741300 690000 5741300 690000 5741380 689900 5741380 689900 5741300</gml:posList>
+          </gml:LinearRing></gml:exterior>
+        </gml:Polygon>
+      </xplan:position>
+      <xplan:BMZ>10</xplan:BMZ>
+      <xplan:GRZ>0.8</xplan:GRZ>
+      <xplan:rechtsstand>1000</xplan:rechtsstand>
+      <xplan:rechtsstandWert>Geplant</xplan:rechtsstandWert>
+      <xplan:allgArtDerBaulNutzung>3000</xplan:allgArtDerBaulNutzung>
+      <xplan:allgArtDerBaulNutzungWert>GewerblicheBauflaeche</xplan:allgArtDerBaulNutzungWert>
+      <xplan:besondereArtDerBaulNutzung>1700</xplan:besondereArtDerBaulNutzung>
+      <xplan:besondereArtDerBaulNutzungWert>Gewerbegebiet</xplan:besondereArtDerBaulNutzungWert>
+    </xplan:BP_BaugebietsTeilFlaeche>
+  </wfs:member>
+  <wfs:member>
+    <xplan:BP_BaugebietsTeilFlaeche xmlns:xplan="http://www.deegree.org/xplanung/1/0" gml:id="SYN_TF_2">
+      <xplan:gmlId>SYN_TF_2</xplan:gmlId>
+      <xplan:xpPlanName>Am_Testweg_150890030030_Bernburg_BP_099</xplan:xpPlanName>
+      <xplan:xpAgs>15089030</xplan:xpAgs>
+      <xplan:xpRechtsstand>InkraftGetreten</xplan:xpRechtsstand>
+      <xplan:xplanMgrPlanId>261</xplan:xplanMgrPlanId>
+      <xplan:hoehenangabe>[Höhenbezug: relativGelaendeoberkante|Bezugspunkt: TH|Höhe Max: 6.5][Höhenbezug: relativGelaendeoberkante|Bezugspunkt: FH|Höhe Max: 9.5]</xplan:hoehenangabe>
+      <xplan:gehoertZuBereich>[XPLAN_BP_BEREICH_SYN_1]</xplan:gehoertZuBereich>
+      <xplan:position>
+        <!--Inlined geometry 'SYN_TF_2_XPLAN_POSITION'-->
+        <gml:MultiSurface gml:id="SYN_TF_2_XPLAN_POSITION" srsName="EPSG:25832">
+          <gml:surfaceMember>
+            <gml:Polygon gml:id="SYN_TF_2_P1">
+              <gml:exterior><gml:LinearRing>
+                <gml:posList>690100 5741300 690200 5741300 690200 5741400 690100 5741400 690100 5741300</gml:posList>
+              </gml:LinearRing></gml:exterior>
+            </gml:Polygon>
+          </gml:surfaceMember>
+        </gml:MultiSurface>
+      </xplan:position>
+      <xplan:GFZ>0.8</xplan:GFZ>
+      <xplan:GRZ>0.4</xplan:GRZ>
+      <xplan:Z>2</xplan:Z>
+      <xplan:allgArtDerBaulNutzung>1000</xplan:allgArtDerBaulNutzung>
+      <xplan:allgArtDerBaulNutzungWert>WohnBauflaeche</xplan:allgArtDerBaulNutzungWert>
+      <xplan:besondereArtDerBaulNutzung>1200</xplan:besondereArtDerBaulNutzung>
+      <xplan:besondereArtDerBaulNutzungWert>AllgWohngebiet</xplan:besondereArtDerBaulNutzungWert>
+    </xplan:BP_BaugebietsTeilFlaeche>
+  </wfs:member>
+  <wfs:member>
+    <xplan:BP_BaugebietsTeilFlaeche xmlns:xplan="http://www.deegree.org/xplanung/1/0" gml:id="SYN_TF_3">
+      <xplan:gmlId>SYN_TF_3</xplan:gmlId>
+      <xplan:xpPlanName>Altstadt_150890030030_Bernburg_BP_100</xplan:xpPlanName>
+      <xplan:xpAgs>15089030</xplan:xpAgs>
+      <xplan:xpRechtsstand>Satzung</xplan:xpRechtsstand>
+      <xplan:xplanMgrPlanId>999</xplan:xplanMgrPlanId>
+      <xplan:hoehenangabe>[Abweichender Höhenbezug: Gelände|Bezugspunkt: HBA|Höhe: 3.5][Höhenbezug: relativStrasse|Bezugspunkt: EFH|Höhe: 0.5]</xplan:hoehenangabe>
+      <xplan:gehoertZuBereich>[XPLAN_BP_BEREICH_SYN_999]</xplan:gehoertZuBereich>
+      <xplan:position>
+        <!--Inlined geometry 'SYN_TF_3_XPLAN_POSITION'-->
+        <gml:Polygon gml:id="SYN_TF_3_XPLAN_POSITION" srsName="EPSG:25832">
+          <gml:exterior><gml:LinearRing>
+            <gml:posList>690300 5741300 690350 5741300 690350 5741360 690300 5741360 690300 5741300</gml:posList>
+          </gml:LinearRing></gml:exterior>
+        </gml:Polygon>
+      </xplan:position>
+      <xplan:GRZ>5</xplan:GRZ>
+      <xplan:GFZ>1.2</xplan:GFZ>
+      <xplan:allgArtDerBaulNutzung>2000</xplan:allgArtDerBaulNutzung>
+      <xplan:allgArtDerBaulNutzungWert>GemischteBauflaeche</xplan:allgArtDerBaulNutzungWert>
+      <xplan:besondereArtDerBaulNutzung>1500</xplan:besondereArtDerBaulNutzung>
+      <xplan:besondereArtDerBaulNutzungWert>Mischgebiet</xplan:besondereArtDerBaulNutzungWert>
+    </xplan:BP_BaugebietsTeilFlaeche>
+  </wfs:member>
+</wfs:FeatureCollection>

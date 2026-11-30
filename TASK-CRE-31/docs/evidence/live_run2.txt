@@ -1,0 +1,17 @@
+ Container task-cre-31-db-1  Running
+usage: bplan_ingest [-h] [--input INPUT [INPUT ...]] [--dry-run]
+                    [--init-schema] [--output-sample OUTPUT_SAMPLE]
+                    [--log-level LOG_LEVEL]
+
+TASK-CRE-31 XPlanung B-Plan ingest
+
+options:
+  -h, --help            show this help message and exit
+  --input INPUT [INPUT ...]
+                        XPlanGML / WFS response file(s). Omit to read from the
+                        live WFS (WFS_URL).
+  --dry-run             parse and validate only, no DB writes
+  --init-schema         apply sql/001_create_staging_tables.sql first
+  --output-sample OUTPUT_SAMPLE
+                        write transformed rows as JSON lines
+  --log-level LOG_LEVEL

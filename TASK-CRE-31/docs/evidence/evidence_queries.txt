@@ -1,0 +1,59 @@
+Pager usage is off.
+== 1. Row counts ==
+ staged_rows 
+-------------
+           5
+(1 row)
+
+            ingest_run_id             | rejects |                                  reasons                                   
+--------------------------------------+---------+----------------------------------------------------------------------------
+ faada623-a11f-4245-a207-d530042ac565 |       2 | empty geometry | no srsName on geometry or document; CRS can't be verified
+(1 row)
+
+== 2. CRS and geometry validity ==
+ srid  |  geom_type   | n | invalid | repaired 
+-------+--------------+---+---------+----------
+ 25832 | MULTIPOLYGON | 5 |       0 |        1
+(1 row)
+
+== 3. Idempotency: no duplicate keys, rows untouched by re-runs ==
+ rows | distinct_keys | rows_changed_after_first_load 
+------+---------------+-------------------------------
+    5 |             5 |                             0
+(1 row)
+
+== 4. Output sample / schema mapping ==
+ source_feature_id | plan_number |     legal_status      | is_legally_binding | zoning_category |  grz  | grz_min |  gfz  |  bmz  | max_storeys | max_height_m | height_reference | area_m2 |                 source_srs                  
+-------------------+-------------+-----------------------+--------------------+-----------------+-------+---------+-------+-------+-------------+--------------+------------------+---------+---------------------------------------------
+ GML_TF_001        | BP-MD-012   | InkraftGetreten       | t                  | WA              | 0.400 |         | 0.800 |       |           2 |        12.50 | FH (Firsthoehe)  |    8000 | EPSG:25832
+ GML_TF_002        | BP-MD-012   | InkraftGetreten       | t                  | MI              | 0.600 |   0.300 | 1.200 |       |             |              |                  |   28400 | urn:ogc:def:crs:EPSG::25832
+ GML_TF_003        | BP-MD-047   | OeffentlicheAuslegung | f                  | GE              | 0.800 |         |       | 6.000 |             |        20.00 | OK (Oberkante)   |   39980 | EPSG:25833
+ GML_TF_004        | BP-MD-047   | OeffentlicheAuslegung | f                  | GI              | 0.800 |         | 2.400 |       |             |              |                  |    5000 | EPSG:25832
+ GML_TF_007        |             |                       |                    | SO              |       |         | 2.000 |       |             |              |                  |   22500 | http://www.opengis.net/def/crs/EPSG/0/25832
+(5 rows)
+
+== 5. Validation issues per feature ==
+ source_feature_id |                                 issue                                  
+-------------------+------------------------------------------------------------------------
+ GML_TF_003        | reprojected EPSG:25833 -> EPSG:25832
+ GML_TF_004        | invalid geometry repaired with shapely.make_valid()
+ GML_TF_007        | GRZ: 1.4 outside plausible range (0.0, 1.0) -> NULL
+ GML_TF_007        | height 78.5 is absolute (hoehenbezug=1000), not stored as max_height_m
+ GML_TF_007        | plan not resolvable (no BP_Plan/BP_Bereich link); status unknown
+(5 rows)
+
+== 6. Staging-only writes: tables touched outside iris_staging (expect none) ==
+ schemaname |     relname     | n_tup_ins | n_tup_upd 
+------------+-----------------+-----------+-----------
+ public     | spatial_ref_sys |      8500 |         0
+(1 row)
+
+== 7. Example use: unused GRZ building rights hint (illustrative only) ==
+ source_feature_id | zoning_category |  grz  | max_footprint_m2 
+-------------------+-----------------+-------+------------------
+ GML_TF_001        | WA              | 0.400 |             3200
+ GML_TF_002        | MI              | 0.600 |            17040
+ GML_TF_003        | GE              | 0.800 |            31984
+ GML_TF_004        | GI              | 0.800 |             4000
+(4 rows)
+

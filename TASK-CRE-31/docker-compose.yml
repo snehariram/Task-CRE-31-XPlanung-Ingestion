@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    user: "${HOST_UID:-1000}"   # so files written to ./docs/evidence belong to you
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URI: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      WFS_URL: ${WFS_URL:-https://www.geodatenportal.sachsen-anhalt.de/gfds/wfs/xplanung}
+      WFS_USER: ${WFS_USER:-}
+      WFS_PASSWORD: ${WFS_PASSWORD:-}
+    volumes:
+      - ./docs/evidence:/app/out

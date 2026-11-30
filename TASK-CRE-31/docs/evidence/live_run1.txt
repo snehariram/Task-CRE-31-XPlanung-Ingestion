@@ -1,0 +1,37 @@
+ Container task-cre-31-db-1  Running
+2026-11-30 08:48:38,424 INFO bplan_ingest.pipeline: ingest run 4b5c4062-ca91-435c-a444-f0784f692887 started (source=wfs)
+2026-11-30 08:48:39,249 INFO bplan_ingest.wfs_client: xplan:BP_Plan: 5702 features on the server
+2026-11-30 08:48:47,768 INFO bplan_ingest.wfs_client: fetched xplan:BP_Plan startIndex=0 returned=1000 of 5702
+2026-11-30 08:48:55,833 INFO bplan_ingest.wfs_client: fetched xplan:BP_Plan startIndex=1000 returned=1000 of 5702
+2026-11-30 08:49:05,253 INFO bplan_ingest.wfs_client: fetched xplan:BP_Plan startIndex=2000 returned=1000 of 5702
+2026-11-30 08:49:13,157 INFO bplan_ingest.wfs_client: fetched xplan:BP_Plan startIndex=3000 returned=1000 of 5702
+2026-11-30 08:49:21,919 INFO bplan_ingest.wfs_client: fetched xplan:BP_Plan startIndex=4000 returned=1000 of 5702
+2026-11-30 08:49:28,033 INFO bplan_ingest.wfs_client: fetched xplan:BP_Plan startIndex=5000 returned=702 of 5702
+2026-11-30 08:49:28,443 INFO bplan_ingest.wfs_client: xplan:BP_BaugebietsTeilFlaeche: 23522 features on the server
+2026-11-30 08:49:34,511 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=0 returned=1000 of 23522
+2026-11-30 08:49:40,338 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=1000 returned=1000 of 23522
+2026-11-30 08:49:47,381 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=2000 returned=1000 of 23522
+2026-11-30 08:49:53,816 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=3000 returned=1000 of 23522
+2026-11-30 08:49:59,953 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=4000 returned=1000 of 23522
+2026-11-30 08:50:06,008 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=5000 returned=1000 of 23522
+2026-11-30 08:50:12,493 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=6000 returned=1000 of 23522
+2026-11-30 08:50:19,136 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=7000 returned=1000 of 23522
+2026-11-30 08:50:28,097 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=8000 returned=1000 of 23522
+2026-11-30 08:50:34,908 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=9000 returned=1000 of 23522
+2026-11-30 08:50:41,872 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=10000 returned=1000 of 23522
+2026-11-30 08:50:48,187 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=11000 returned=1000 of 23522
+2026-11-30 08:50:54,314 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=12000 returned=1000 of 23522
+2026-11-30 08:51:00,516 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=13000 returned=1000 of 23522
+2026-11-30 08:51:06,285 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=14000 returned=1000 of 23522
+2026-11-30 08:51:12,450 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=15000 returned=1000 of 23522
+2026-11-30 08:51:18,927 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=16000 returned=1000 of 23522
+2026-11-30 08:51:26,595 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=17000 returned=1000 of 23522
+2026-11-30 08:51:33,137 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=18000 returned=1000 of 23522
+2026-11-30 08:51:40,220 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=19000 returned=1000 of 23522
+2026-11-30 08:51:48,526 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=20000 returned=1000 of 23522
+2026-11-30 08:51:54,599 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=21000 returned=1000 of 23522
+2026-11-30 08:52:03,021 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=22000 returned=1000 of 23522
+2026-11-30 08:52:06,533 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=23000 returned=522 of 23522
+2026-11-30 08:52:06,769 INFO bplan_ingest.pipeline: WFS requests made: 32
+2026-11-30 08:52:11,075 INFO bplan_ingest.loader: staging DDL applied to iris_staging.spatial_bplan_staging
+2026-11-30 08:52:25,131 INFO bplan_ingest.pipeline: SUMMARY {"run_id": "4b5c4062-ca91-435c-a444-f0784f692887", "processed": 23522, "plans_found": 5702, "valid_rows": 23522, "duplicates_in_batch": 0, "rejected": 0, "geometries_repaired": 0, "inserted": 23522, "updated": 0, "unchanged": 0, "failed": 0, "rejects_logged": 0}

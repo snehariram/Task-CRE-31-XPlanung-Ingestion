@@ -1,0 +1,10 @@
+ Container task-cre-31-db-1  Running
+2026-11-30 08:47:56,601 INFO bplan_ingest.pipeline: ingest run 482c422a-5010-47d8-bf1a-2dc23b8cda34 started (source=wfs)
+2026-11-30 08:47:57,933 INFO bplan_ingest.wfs_client: xplan:BP_Plan: 5702 features on the server
+2026-11-30 08:48:05,813 INFO bplan_ingest.wfs_client: fetched xplan:BP_Plan startIndex=0 returned=1000 of 5702
+2026-11-30 08:48:13,265 INFO bplan_ingest.wfs_client: fetched xplan:BP_Plan startIndex=1000 returned=1000 of 5702
+2026-11-30 08:48:13,701 INFO bplan_ingest.wfs_client: xplan:BP_BaugebietsTeilFlaeche: 23522 features on the server
+2026-11-30 08:48:18,978 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=0 returned=1000 of 23522
+2026-11-30 08:48:24,445 INFO bplan_ingest.wfs_client: fetched xplan:BP_BaugebietsTeilFlaeche startIndex=1000 returned=1000 of 23522
+2026-11-30 08:48:24,910 INFO bplan_ingest.pipeline: WFS requests made: 6
+2026-11-30 08:48:25,219 INFO bplan_ingest.pipeline: SUMMARY {"run_id": "482c422a-5010-47d8-bf1a-2dc23b8cda34", "processed": 2000, "plans_found": 2000, "valid_rows": 2000, "duplicates_in_batch": 0, "rejected": 0, "geometries_repaired": 0, "inserted": 0, "updated": 0, "unchanged": 0, "failed": 0, "dry_run": true}
